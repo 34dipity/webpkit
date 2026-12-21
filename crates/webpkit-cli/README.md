@@ -1,16 +1,10 @@
 # webpkit-cli
 
-The `cwebp` / `dwebp` / `webp` command-line tools — libwebp-compatible WebP
-encoding and decoding, built on the pure-Rust [`webpkit`](https://docs.rs/webpkit)
-codec (both **VP8L** lossless and **VP8** lossy, `#![forbid(unsafe_code)]`).
-`cwebp` encodes images to WebP (lossy by default, `-lossless` for VP8L), `dwebp`
-decodes WebP back to PNG (or PPM/PAM/BMP/TIFF/YUV/PGM), and `webp` is the unified
-brand tool that auto-detects direction.
+The `cwebp` / `dwebp` / `webp` command-line tools — libwebp-compatible WebP encoding and decoding, built on the pure-Rust [`webpkit`](https://docs.rs/webpkit) codec (both **VP8L** lossless and **VP8** lossy, `#![forbid(unsafe_code)]`).
+`cwebp` encodes images to WebP (lossy by default, `-lossless` for VP8L), `dwebp` decodes WebP back to PNG (or PPM/PAM/BMP/TIFF/YUV/PGM), and `webp` is the unified brand tool that auto-detects direction.
 
 This crate is part of the [webpkit](https://github.com/P4suta/webpkit) workspace.
-If you want the codec itself — `decode`, `encode`, and the `Encoder` API — rather
-than the command-line tools, depend on the [`webpkit`](https://docs.rs/webpkit)
-umbrella crate, which is the recommended entry point for library use.
+If you want the codec itself — `decode`, `encode`, and the `Encoder` API — rather than the command-line tools, depend on the [`webpkit`](https://docs.rs/webpkit) umbrella crate, which is the recommended entry point for library use.
 
 ## Install
 
@@ -22,25 +16,18 @@ cargo install webpkit-cli --locked        # installs cwebp, dwebp, webp
 > installed, whichever comes first on `PATH` wins — install these deliberately.
 > The `webp` command never collides.
 
-Input for JPEG/GIF/TIFF/BMP comes from the [`image`](https://crates.io/crates/image)
-crate (default `formats` feature); PNG keeps its own decoder for metadata
-fidelity. Build with `--no-default-features` to drop the `image` dependency —
-`cwebp`/`webp` then read PNG (and the netpbm/raw inputs), and `dwebp`'s `-bmp` /
-`-tiff` outputs are rejected rather than shipped.
+Input for JPEG/GIF/TIFF/BMP comes from the [`image`](https://crates.io/crates/image) crate (default `formats` feature); PNG keeps its own decoder for metadata fidelity.
+Build with `--no-default-features` to drop the `image` dependency —
+`cwebp`/`webp` then read PNG (and the netpbm/raw inputs), and `dwebp`'s `-bmp` / `-tiff` outputs are rejected rather than shipped.
 
 ## The tools
 
-- **`cwebp`** / **`dwebp`** — libwebp-style CLIs that speak the same single-dash
-  flags. Like libwebp, `cwebp` is **lossy (`VP8 `) by default**; `-lossless` (or
-  `-z`) switches to lossless (`VP8L`), where `-q`/`-m`/`-z` select an effort tier
-  instead of a quality. `dwebp` decodes **either** codec and writes PNG, PPM, PAM,
+- **`cwebp`** / **`dwebp`** — libwebp-style CLIs that speak the same single-dash flags.
+  Like libwebp, `cwebp` is **lossy (`VP8 `) by default**; `-lossless` (or `-z`) switches to lossless (`VP8L`), where `-q`/`-m`/`-z` select an effort tier instead of a quality.
+  `dwebp` decodes **either** codec and writes PNG, PPM, PAM,
   BMP, TIFF, planar YUV (`-yuv`) or PGM (`-pgm`).
-- **`webp`** — a brand tool that **auto-detects direction from the file's
-  content**: `webp photo.png` writes `photo.webp`, `webp photo.webp` writes
-  `photo.png`, and the output name is derived (use `encode`/`decode` to force a
-  direction). It reads PNG/JPEG/GIF/TIFF/BMP/PPM/PAM/raw, turns a **GIF into an
-  animated WebP** (loop count and per-frame codec preserved), and its
-  `decode`/`info`/`meta` handle lossless, lossy, and animated input alike.
+- **`webp`** — a brand tool that **auto-detects direction from the file's content**: `webp photo.png` writes `photo.webp`, `webp photo.webp` writes `photo.png`, and the output name is derived (use `encode`/`decode` to force a direction).
+  It reads PNG/JPEG/GIF/TIFF/BMP/PPM/PAM/raw, turns a **GIF into an animated WebP** (loop count and per-frame codec preserved), and its `decode`/`info`/`meta` handle lossless, lossy, and animated input alike.
 
 ```
 # cwebp / dwebp, like libwebp:
@@ -73,18 +60,14 @@ webp meta set in.webp -o out.webp --icc profile.icc --exif exif.bin   # replace 
 webp meta strip in.webp -o clean.webp       # drop all sidecar metadata
 ```
 
-Metadata (ICC/Exif/XMP) is **preserved by default** — kinder than cwebp, which
-strips it. Use `-metadata none` (or `--metadata none`) to strip on encode, or
-`webp meta strip` on an existing file. A GIF-derived animation carries no metadata
-(the animation encoder does not model it).
+Metadata (ICC/Exif/XMP) is **preserved by default** — kinder than cwebp, which strips it.
+Use `-metadata none` (or `--metadata none`) to strip on encode, or `webp meta strip` on an existing file.
+A GIF-derived animation carries no metadata (the animation encoder does not model it).
 
 **Preprocessing and size targets** (`-crop`/`-resize`/`-size` on `cwebp`,
-`--crop`/`--resize`/`--target-size` on `webp`) are done tool-side on the decoded
-pixels, exactly where libwebp's `cwebp` does them. Output **dimensions** match
-libwebp for the same arguments; **pixels do not** — crop is exact, but resize uses
-our own resampler, not libwebp's rescaler. `--target-size` bisects lossy quality
-(shown under `-v`), a transparent alternative to libwebp's opaque internal
-multi-pass; `-pass`/`--pass` additionally exposes the entropy-refinement passes directly.
+`--crop`/`--resize`/`--target-size` on `webp`) are done tool-side on the decoded pixels, exactly where libwebp's `cwebp` does them.
+Output **dimensions** match libwebp for the same arguments; **pixels do not** — crop is exact, but resize uses our own resampler, not libwebp's rescaler.
+`--target-size` bisects lossy quality (shown under `-v`), a transparent alternative to libwebp's opaque internal multi-pass; `-pass`/`--pass` additionally exposes the entropy-refinement passes directly.
 
 > **Breaking (0.2, pre-1.0).** For the `webp` tool: (1) **`-q` is now
 > `--quality`**, not `--quiet` — `--quiet` is long-only, and a non-numeric `-q`
@@ -118,7 +101,8 @@ multi-pass; `-pass`/`--pass` additionally exposes the entropy-refinement passes 
 | `webpmux -set icc profile.icc in.webp -o out.webp` | `webp meta set` | rewrite ICC/Exif/XMP without touching pixels |
 | `webpmux -strip all in.webp -o out.webp` | `webp meta strip` | drop all sidecar metadata |
 
+See the [project contacts](https://github.com/P4suta/webpkit#contact) for bug reports, feature requests, and private inquiries.
+
 ## License
 
-Dual-licensed under either of [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE)
-at your option.
+Dual-licensed under either of [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE) at your option.

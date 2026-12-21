@@ -1,6 +1,7 @@
 # webpkit
 
-A pure-Rust WebP codec — lossless (VP8L) and lossy (VP8), decode and encode, behind one API. This is the recommended entry point.
+A pure-Rust WebP codec — lossless (VP8L) and lossy (VP8), decode and encode, behind one API.
+This is the recommended entry point.
 
 Part of the [webpkit](https://github.com/P4suta/webpkit) workspace.
 
@@ -21,8 +22,7 @@ fn convert(width: u32, height: u32, rgba: &[u8]) -> webpkit::Result<()> {
 # convert(4, 4, &vec![0u8; 4 * 4 * 4]).unwrap();
 ```
 
-For metadata preservation, effort tiers, non-RGBA layouts, or streaming, reach for
-the [`decode`] function and the type-state [`Encoder`] builder:
+For metadata preservation, effort tiers, non-RGBA layouts, or streaming, reach for the [`decode`] function and the type-state [`Encoder`] builder:
 
 ```rust,no_run
 use webpkit::{decode, Effort, Encoder};
@@ -37,24 +37,22 @@ fn reencode(bytes: &[u8]) -> webpkit::Result<()> {
 # reencode(&webp).unwrap();
 ```
 
-See [`examples/roundtrip.rs`](examples/roundtrip.rs) for a complete, runnable
-encode → decode round-trip.
+See [`examples/roundtrip.rs`](examples/roundtrip.rs) for a complete, runnable encode → decode round-trip.
 
-`decode` is **safe on untrusted input by default**: it caps the canvas at
-`DEFAULT_MAX_PIXELS` before allocating, so a hostile header cannot exhaust memory.
-Use `decode_with` + `DecodeOptions::max_pixels` for a different cap, or
-`DecodeOptions::unbounded` to lift it for trusted input.
+`decode` is **safe on untrusted input by default**: it caps the canvas at `DEFAULT_MAX_PIXELS` before allocating, so a hostile header cannot exhaust memory.
+Use `decode_with` + `DecodeOptions::max_pixels` for a different cap, or `DecodeOptions::unbounded` to lift it for trusted input.
 
 ## Optional features
 
 Off by default, so a plain dependency stays zero-dependency:
 
 - `rayon` — encoder data-parallelism (byte-identical output, only faster).
-- `image` — `TryFrom` conversions between `image::DynamicImage`/`RgbaImage` and the
-  codec's `Image`.
+- `image` — `TryFrom` conversions between `image::DynamicImage`/`RgbaImage` and the codec's `Image`.
 
 [`decode`]: https://docs.rs/webpkit/latest/webpkit/fn.decode.html
 [`Encoder`]: https://docs.rs/webpkit/latest/webpkit/struct.Encoder.html
+
+See the [project contacts](https://github.com/P4suta/webpkit#contact) for bug reports, feature requests, and private inquiries.
 
 ## License
 
