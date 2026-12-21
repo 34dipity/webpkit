@@ -27,13 +27,8 @@ rust-version = "1.88"
 version = "0.1.0"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/P4suta/webpkit"
-authors = ["Yasunobu Sakashita <crates.tank733@slmails.com>"]
+authors = ["Yasunobu Sakashita"]
 
-# Shared dependency versions for the tooling / test-harness crates only. The
-# product crate `webpkit` has ZERO required runtime deps; its two optional deps are:
-# `rayon` (declared locally in crates/webpkit so it can never enter a default build)
-# and `libwebp-sys` (below, consumed only behind webpkit's `oracle` feature and by the
-# differential-test path).
 [workspace.dependencies]
 anstream = "1"                                               # CLI-only: strips ANSI when the stream isn't a terminal
 anstyle = "1"                                                # CLI-only: the style vocabulary anstream renders
@@ -108,11 +103,7 @@ codegen-units = 1
 panic = "abort"
 strip = "symbols"
 opt-level = 3
-# Release drops the runtime overflow trap for speed. This does NOT weaken decode
-# safety: every size/index derived from an untrusted header goes through explicit
-# `checked_*` / `saturating_*` arithmetic (see the decoders and `alpha_plane_with`),
-# and the dev/test profiles keep `overflow-checks = on` so the test suite still
-# catches an unguarded overflow. See SECURITY.md → "Hardening notes".
+# SAFETY: Decoders must use checked or saturating arithmetic for sizes and indices derived from untrusted headers because release builds disable overflow checks.
 overflow-checks = false
 
 [profile.dev]
@@ -125,13 +116,6 @@ inherits = "dev"
 debug = "line-tables-only"
 incremental = false
 
-# Inner dev-loop profile for measurement runs (bench-real, criterion smokes, the
-# work ledger). Keeps `-O` for representative timing but drops the two knobs that
-# dominate release compile time — fat LTO and a single codegen unit — so rebuilds
-# after an encoder edit are seconds, not a minute. NOT for the committed `metrics`
-# gate: that stays fat-LTO `release` because its peak-memory fields must be
-# reproducible on the pinned compiler. Timing deltas are valid as long as the
-# before/after runs use the SAME profile.
 [profile.quick]
 inherits = "release"
 lto = false
