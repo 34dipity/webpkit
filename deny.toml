@@ -6,7 +6,7 @@ no-default-features = false
 feature-depth = 1
 
 [advisories]
-db-path = "target/advisory-dbs"
+db-path = "artifacts/advisory-dbs"
 version = 2
 yanked = "deny"
 ignore = []
@@ -32,8 +32,6 @@ allow = [
 [bans]
 multiple-versions = "warn"
 wildcards = "deny"
-# Path-based workspace-internal deps look like wildcards but carry no semver
-# implications inside the same workspace.
 allow-wildcard-paths = true
 highlight = "all"
 workspace-default-features = "allow"
