@@ -6,7 +6,7 @@ Memory safety and robust bounds handling are core goals — the whole tree is `#
 ## Reporting a vulnerability
 
 To report a vulnerability, email [security@yasunobu.dev](mailto:security@yasunobu.dev).
-You can also use [GitHub's private reporting form](https://github.com/P4suta/webpkit/security/advisories/new).
+You can also use [GitHub's private reporting form](https://github.com/34dipity/webpkit/security/advisories/new).
 Keep vulnerability details out of public issues.
 
 Include the following details.

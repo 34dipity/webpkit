@@ -1,7 +1,7 @@
 name = "webpkit"
 summary = "WebP encoding and decoding in Rust"
 install = """
-git clone https://github.com/P4suta/webpkit.git
+git clone https://github.com/34dipity/webpkit.git
 cd webpkit
 cargo install --path crates/webpkit-cli --locked
 """
@@ -17,4 +17,4 @@ apache_sha256 = "2c55f1d23807be314616226e9d5d027002e7b9d3820dfbaaef6d10e0a580bec
 
 [[consent]]
 contributor = "Yasunobu"
-evidence = "https://github.com/P4suta/webpkit/commit/f6336bb407bda61d5fd11f28ff48cbb575827001"
+evidence = "https://github.com/34dipity/webpkit/commit/f6336bb407bda61d5fd11f28ff48cbb575827001"

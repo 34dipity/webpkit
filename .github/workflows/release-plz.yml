@@ -478,7 +478,7 @@ jobs:
         env:
           CANDIDATE_SHA: ${{ needs.candidate.outputs.revision }}
         run: cargo run --locked --quiet -p xtask -- ci source --revision "$CANDIDATE_SHA" --output "$GITHUB_OUTPUT"
-      - uses: P4suta/project-template/.github/actions/ci-policy@ee6265bd944c53097191f97dcb7a6ac678794b43
+      - uses: 34dipity/project-template/.github/actions/ci-policy@e9f21b912effcb640f3a718cba59fe628d39880a
         id: policy
       - name: install Kani 0.68.0
         env:

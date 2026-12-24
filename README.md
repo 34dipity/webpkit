@@ -5,7 +5,7 @@ WebP encoding and decoding in Rust.
 ## Installation
 
 ```sh
-git clone https://github.com/P4suta/webpkit.git
+git clone https://github.com/34dipity/webpkit.git
 cd webpkit
 cargo install --path crates/webpkit-cli --locked
 ```
@@ -22,8 +22,8 @@ webp photo.png
 
 ## Contact
 
-Report bugs and request features in [GitHub Issues](https://github.com/P4suta/webpkit/issues).
-Ask usage questions in [GitHub Discussions](https://github.com/P4suta/webpkit/discussions).
+Report bugs and request features in [GitHub Issues](https://github.com/34dipity/webpkit/issues).
+Ask usage questions in [GitHub Discussions](https://github.com/34dipity/webpkit/discussions).
 For general questions, private inquiries, or questions about more than one project, email [hi@yasunobu.dev](mailto:hi@yasunobu.dev).
 Follow the [security policy](SECURITY.md) to report a vulnerability.
 

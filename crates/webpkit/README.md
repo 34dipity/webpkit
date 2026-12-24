@@ -2,7 +2,7 @@
 
 A pure-Rust WebP codec — lossless (VP8L) and lossy (VP8), decode and encode, behind one API. This is the recommended entry point.
 
-Part of the [webpkit](https://github.com/P4suta/webpkit) workspace.
+Part of the [webpkit](https://github.com/34dipity/webpkit) workspace.
 
 One-call helpers cover the common case — raw RGBA8 in, WebP bytes out (and back):
 

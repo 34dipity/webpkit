@@ -9,7 +9,7 @@ authors.workspace = true
 description = "A pure-Rust WebP codec: lossless (VP8L) and lossy (VP8) behind one decode/encode API."
 keywords = ["webp", "image", "codec", "lossless", "lossy"]
 categories = ["multimedia::images", "encoding", "no-std"]
-homepage = "https://github.com/P4suta/webpkit"
+homepage = "https://github.com/34dipity/webpkit"
 documentation = "https://docs.rs/webpkit"
 readme = "README.md"
 # Keep the published tarball lean and dependency-free: the integration tests carry

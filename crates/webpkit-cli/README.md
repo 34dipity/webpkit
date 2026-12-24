@@ -7,10 +7,8 @@ codec (both **VP8L** lossless and **VP8** lossy, `#![forbid(unsafe_code)]`).
 decodes WebP back to PNG (or PPM/PAM/BMP/TIFF/YUV/PGM), and `webp` is the unified
 brand tool that auto-detects direction.
 
-This crate is part of the [webpkit](https://github.com/P4suta/webpkit) workspace.
-If you want the codec itself — `decode`, `encode`, and the `Encoder` API — rather
-than the command-line tools, depend on the [`webpkit`](https://docs.rs/webpkit)
-umbrella crate, which is the recommended entry point for library use.
+This crate is part of the [webpkit](https://github.com/34dipity/webpkit) workspace.
+If you want the codec itself — `decode`, `encode`, and the `Encoder` API — rather than the command-line tools, depend on the [`webpkit`](https://docs.rs/webpkit) umbrella crate, which is the recommended entry point for library use.
 
 ## Install
 

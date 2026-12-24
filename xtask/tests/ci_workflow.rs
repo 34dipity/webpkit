@@ -843,7 +843,7 @@ fn removing_a_role_source_guard_or_publisher_binding_is_rejected() {
 fn proof_role_binds_the_exact_canonical_source_and_complete_inventory() {
     let source = workflow("release-plz.yml").unwrap();
     let steps = source["jobs"]["policy-proofs"]["steps"].as_vec().unwrap();
-    assert!(steps.iter().any(|step| step["uses"].as_str() == Some("P4suta/project-template/.github/actions/ci-policy@ee6265bd944c53097191f97dcb7a6ac678794b43")));
+    assert!(steps.iter().any(|step| step["uses"].as_str() == Some("34dipity/project-template/.github/actions/ci-policy@e9f21b912effcb640f3a718cba59fe628d39880a")));
     let invocation = steps
         .iter()
         .find(|step| {
