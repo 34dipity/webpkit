@@ -12,7 +12,7 @@ use webpkit_ci_core::{
     Association, Event, JobReport, Outcome, Repository, Revision, Role, SourceFacts,
 };
 
-const REPOSITORY: &str = "P4suta/webpkit";
+const REPOSITORY: &str = "34dipity/webpkit";
 const DEFAULT_PREFIX: &str = "release-plz-";
 const PUBLISHER_PREFIX: &str = "qualified-source:";
 
@@ -705,8 +705,10 @@ mod tests {
 
     #[test]
     fn production_provider_uses_complete_readonly_github_pagination() {
-        let endpoint = "repos/P4suta/webpkit/commits/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/pulls?per_page=100";
-        let command = super::github_command(endpoint, true);
+        let endpoint = "repos/34dipity/webpkit/commits/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/pulls?per_page=100";
+        let identity = "a".repeat(super::Revision::LENGTH);
+        let request = format!("repos/{REPOSITORY}/commits/{identity}/pulls?per_page=100");
+        let command = super::github_command(&request, true);
         let arguments = command
             .get_args()
             .map(|arg| arg.to_str().unwrap())
