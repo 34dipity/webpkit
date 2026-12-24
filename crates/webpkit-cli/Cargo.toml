@@ -9,7 +9,7 @@ authors.workspace = true
 description = "Command-line tools for the webpkit WebP codec: libwebp-style cwebp (lossy by default, -lossless for VP8L) / dwebp and the webp brand tool."
 keywords = ["webp", "cwebp", "dwebp", "cli", "image"]
 categories = ["command-line-utilities", "multimedia::images"]
-homepage = "https://github.com/P4suta/webpkit"
+homepage = "https://github.com/34dipity/webpkit"
 documentation = "https://docs.rs/webpkit-cli"
 readme = "README.md"
 # CLI integration tests + insta snapshots (~45 KB) are dev-only; drop them from the
