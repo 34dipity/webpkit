@@ -16,7 +16,7 @@ Encoder tuning and broader real-image benchmarking remain in progress.
 Current `main` requires Rust 1.88 or newer.
 
 ```sh
-git clone https://github.com/P4suta/webpkit.git
+git clone https://github.com/34dipity/webpkit.git
 cd webpkit
 cargo install --path crates/webpkit-cli --locked
 ```
@@ -80,7 +80,7 @@ CLI tools report an error for unsupported preprocessing options rather than igno
 - [Contribution guide](../CONTRIBUTING.md)
 - [Benchmark details](benchmarking.md)
 - [Library API on docs.rs](https://docs.rs/webpkit)
-- [Full historical README at commit b4c6319](https://github.com/P4suta/webpkit/blob/b4c631948a6a66c549c37e4583a2887d528f1489/README.md)
+- [Full historical README at commit b4c6319](https://github.com/34dipity/webpkit/blob/b4c631948a6a66c549c37e4583a2887d528f1489/README.md)
 
 ## License
 
